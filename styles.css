@@ -1,0 +1,481 @@
+/* letter garden - peaceful pixel journal
+   styles lean into soft, muted earth tones with gentle animations */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #1a1a2e;
+    font-family: 'Inter', sans-serif;
+    color: #e8e0d4;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* -- title screen -- */
+#title-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    background: #1a1a2e;
+    transition: opacity 1.5s ease;
+}
+
+#title-screen.fading {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#title-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.title-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    animation: fadeInUp 2s ease;
+}
+
+.title-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    color: #f4e8d1;
+    text-shadow: 0 2px 20px rgba(244, 232, 209, 0.3);
+    letter-spacing: 0.05em;
+}
+
+.subtitle {
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    color: #a89f91;
+    margin-top: 0.5rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+}
+
+.hint {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: #6b6358;
+    animation: pulse 3s ease-in-out infinite;
+}
+
+/* -- buttons -- */
+.soft-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    padding: 0.7rem 2rem;
+    border: 1px solid rgba(244, 232, 209, 0.3);
+    background: rgba(244, 232, 209, 0.08);
+    color: #f4e8d1;
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    margin-top: 1.5rem;
+}
+
+.soft-btn:hover {
+    background: rgba(244, 232, 209, 0.15);
+    border-color: rgba(244, 232, 209, 0.5);
+    transform: translateY(-1px);
+}
+
+.soft-btn.secondary {
+    border-color: rgba(244, 232, 209, 0.15);
+    background: transparent;
+    color: #a89f91;
+}
+
+.soft-btn.secondary:hover {
+    color: #f4e8d1;
+}
+
+/* -- game screen -- */
+#game-screen {
+    position: fixed;
+    inset: 0;
+}
+
+#game-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* -- HUD -- */
+#hud {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 50;
+}
+
+#seed-count {
+    background: rgba(26, 26, 46, 0.7);
+    padding: 0.4rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.85rem;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(244, 232, 209, 0.1);
+}
+
+.seed-icon::before {
+    content: "\1F331";
+    margin-right: 0.3rem;
+}
+
+#time-display, #weather-display {
+    background: rgba(26, 26, 46, 0.7);
+    padding: 0.4rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.85rem;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(244, 232, 209, 0.1);
+}
+
+/* -- navigation -- */
+#nav-buttons {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+    z-index: 50;
+}
+
+.nav-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid rgba(244, 232, 209, 0.2);
+    background: rgba(26, 26, 46, 0.8);
+    color: #a89f91;
+    border-radius: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.nav-btn.active {
+    background: rgba(244, 232, 209, 0.12);
+    color: #f4e8d1;
+    border-color: rgba(244, 232, 209, 0.4);
+}
+
+.nav-btn:hover {
+    color: #f4e8d1;
+    border-color: rgba(244, 232, 209, 0.3);
+}
+
+/* -- seed notification popup -- */
+#seed-notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(26, 26, 46, 0.95);
+    padding: 2rem 3rem;
+    border-radius: 1rem;
+    text-align: center;
+    border: 1px solid rgba(244, 232, 209, 0.2);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    animation: popIn 0.3s ease;
+}
+
+#seed-notification p {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+#seed-type-name {
+    color: #c4d4a0;
+    font-weight: 400;
+}
+
+/* -- modals -- */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 10, 20, 0.85);
+    z-index: 200;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: #1e1e34;
+    border: 1px solid rgba(244, 232, 209, 0.15);
+    border-radius: 1rem;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #f4e8d1;
+    margin-bottom: 0.3rem;
+}
+
+.modal-subtitle {
+    color: #8a8078;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+#seed-select {
+    margin-bottom: 1rem;
+}
+
+#seed-select p {
+    font-size: 0.85rem;
+    color: #a89f91;
+    margin-bottom: 0.5rem;
+}
+
+#seed-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.seed-option {
+    width: 48px;
+    height: 48px;
+    border: 2px solid rgba(244, 232, 209, 0.15);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(244, 232, 209, 0.03);
+    image-rendering: pixelated;
+}
+
+.seed-option:hover {
+    border-color: rgba(244, 232, 209, 0.4);
+    background: rgba(244, 232, 209, 0.08);
+}
+
+.seed-option.selected {
+    border-color: #c4d4a0;
+    background: rgba(196, 212, 160, 0.1);
+}
+
+.seed-option canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+#note-input {
+    width: 100%;
+    min-height: 120px;
+    background: rgba(244, 232, 209, 0.05);
+    border: 1px solid rgba(244, 232, 209, 0.15);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    color: #e8e0d4;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+#note-input:focus {
+    border-color: rgba(244, 232, 209, 0.35);
+}
+
+#note-input::placeholder {
+    color: #5a534b;
+}
+
+.char-count {
+    text-align: right;
+    font-size: 0.75rem;
+    color: #5a534b;
+    margin-top: 0.3rem;
+    margin-bottom: 1rem;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.modal-buttons .soft-btn {
+    margin-top: 0;
+}
+
+/* -- flower detail modal -- */
+#flower-display {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+#flower-display canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+#flower-note {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #e8e0d4;
+    padding: 1rem;
+    background: rgba(244, 232, 209, 0.03);
+    border-radius: 0.5rem;
+    border-left: 3px solid rgba(196, 212, 160, 0.4);
+    margin-bottom: 1rem;
+    white-space: pre-wrap;
+}
+
+#flower-date {
+    font-size: 0.8rem;
+    color: #6b6358;
+    margin-bottom: 0.3rem;
+}
+
+#flower-stage {
+    font-size: 0.8rem;
+    color: #8a8078;
+    margin-bottom: 1rem;
+}
+
+/* -- walk overlay -- */
+#walk-overlay {
+    position: fixed;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 100;
+    width: 90%;
+    max-width: 500px;
+}
+
+#walk-note {
+    background: rgba(26, 26, 46, 0.9);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(244, 232, 209, 0.15);
+    backdrop-filter: blur(8px);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    white-space: pre-wrap;
+    animation: fadeInUp 0.5s ease;
+}
+
+#walk-progress {
+    font-size: 0.75rem;
+    color: #6b6358;
+    margin-bottom: 0.5rem;
+}
+
+/* -- audio toggle -- */
+#audio-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 500;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(244, 232, 209, 0.2);
+    background: rgba(26, 26, 46, 0.8);
+    color: #a89f91;
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+#audio-toggle:hover {
+    border-color: rgba(244, 232, 209, 0.4);
+    color: #f4e8d1;
+}
+
+/* -- utility -- */
+.hidden {
+    display: none !important;
+}
+
+/* -- animations -- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* -- scrollbar styling for the modal -- */
+.modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+.modal-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+.modal-content::-webkit-scrollbar-thumb {
+    background: rgba(244, 232, 209, 0.15);
+    border-radius: 3px;
+}
+
+/* -- responsive tweaks -- */
+@media (max-width: 600px) {
+    .modal-content {
+        padding: 1.5rem;
+    }
+    #nav-buttons {
+        bottom: 1rem;
+    }
+    .nav-btn {
+        padding: 0.4rem 0.9rem;
+        font-size: 0.75rem;
+    }
+}

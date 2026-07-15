@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Letter Garden</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🌸</text></svg>">
+</head>
+<body>
+    <!-- title screen - soft entrance to the world -->
+    <div id="title-screen">
+        <div class="title-content">
+            <h1 class="title-text">Letter Garden</h1>
+            <p class="subtitle">plant words, grow memories</p>
+            <button id="start-btn" class="soft-btn">enter the island</button>
+            <p class="hint">click anywhere to begin</p>
+        </div>
+        <canvas id="title-canvas"></canvas>
+    </div>
+
+    <!-- main game screen -->
+    <div id="game-screen" class="hidden">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- HUD overlay -->
+        <div id="hud">
+            <div id="seed-count">
+                <span class="seed-icon"></span>
+                <span id="seed-num">0</span> seeds
+            </div>
+            <div id="time-display"></div>
+            <div id="weather-display"></div>
+        </div>
+
+        <!-- navigation buttons -->
+        <div id="nav-buttons">
+            <button id="btn-island" class="nav-btn active" title="Explore Island">
+                <span>island</span>
+            </button>
+            <button id="btn-garden" class="nav-btn" title="Your Garden">
+                <span>garden</span>
+            </button>
+            <button id="btn-walk" class="nav-btn" title="Garden Walk">
+                <span>walk</span>
+            </button>
+        </div>
+
+        <!-- seed pickup notification -->
+        <div id="seed-notification" class="hidden">
+            <p>you found a <span id="seed-type-name"></span> seed!</p>
+            <button id="collect-seed-btn" class="soft-btn">collect</button>
+        </div>
+
+        <!-- planting modal -->
+        <div id="plant-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>plant a memory</h2>
+                <p class="modal-subtitle">what would you like this flower to remember?</p>
+                <div id="seed-select">
+                    <p>choose a seed:</p>
+                    <div id="seed-options"></div>
+                </div>
+                <textarea id="note-input" placeholder="write your note here..." maxlength="500"></textarea>
+                <div class="char-count"><span id="char-count">0</span>/500</div>
+                <div class="modal-buttons">
+                    <button id="plant-btn" class="soft-btn">plant</button>
+                    <button id="cancel-plant-btn" class="soft-btn secondary">cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- flower detail modal (reading notes) -->
+        <div id="flower-modal" class="modal hidden">
+            <div class="modal-content">
+                <div id="flower-display"></div>
+                <div id="flower-note"></div>
+                <div id="flower-date"></div>
+                <div id="flower-stage"></div>
+                <button id="close-flower-btn" class="soft-btn">close</button>
+            </div>
+        </div>
+
+        <!-- garden walk overlay -->
+        <div id="walk-overlay" class="hidden">
+            <div id="walk-note"></div>
+            <div id="walk-progress"></div>
+            <button id="exit-walk-btn" class="soft-btn">exit walk</button>
+        </div>
+    </div>
+
+    <!-- audio toggle -->
+    <button id="audio-toggle" title="Toggle Sound">sound on</button>
+
+    <script src="pixelart.js"></script>
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
